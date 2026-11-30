@@ -2,7 +2,11 @@
    HOME DASHBOARD LOGIC (CLOCK, WEATHER & DOWNLOADS)
 ======================================== */
 let currentSheetData = [];
-const API_URL = "https://script.google.com/macros/s/AKfycbwULQcYLojlJezIc1_FWXkHeJxIqWa-vrNtyH_zzC9P5YiRlypXJuTldcl_GbGYwLSk/exec";
+// เดิม URL ของ Google Apps Script เปิดเผยอยู่ตรงนี้ ใครก็เรียกตรงได้โดย
+// ไม่ต้อง login เลย — ตอนนี้เรียกผ่าน /api/sheet-proxy แทน ซึ่งเช็ค
+// session cookie ก่อนทุกครั้ง และ URL จริงเก็บไว้ที่ env var ฝั่ง server
+// เท่านั้น (ดู api/sheet-proxy.mjs)
+const API_URL = "/api/sheet-proxy?source=home";
 
 document.addEventListener("DOMContentLoaded", async () => {
     initClock();
@@ -20,7 +24,7 @@ async function initDownloadCenter() {
     const modelSelect = document.getElementById("modelSelect");
 
     try {
-        const res = await fetch(`${API_URL}?action=getCategories`, { redirect: "follow" });
+        const res = await fetch(`${API_URL}&action=getCategories`, { redirect: "follow" });
         const result = await res.json();
 
         if (result.status === "success" && result.data.length > 0) {
@@ -65,7 +69,7 @@ async function loadCategoryData(categoryName) {
     modelSelect.disabled = true;
 
     try {
-        const res = await fetch(`${API_URL}?action=getDownloadData&category=${encodeURIComponent(categoryName)}`, { redirect: "follow" });
+        const res = await fetch(`${API_URL}&action=getDownloadData&category=${encodeURIComponent(categoryName)}`, { redirect: "follow" });
         const result = await res.json();
 
         if (result.status === "success") {
@@ -140,7 +144,7 @@ async function fetchWindowsTools() {
     const tableBody = document.getElementById("windowsToolsBody");
 
     try {
-        const response = await fetch(`${API_URL}?action=getWindowsTools&_t=${Date.now()}`, {
+        const response = await fetch(`${API_URL}&action=getWindowsTools&_t=${Date.now()}`, {
             method: "GET",
             redirect: "follow"
         });

@@ -1,7 +1,11 @@
 /* ========================================
    GOOGLE APPS SCRIPT API
 ======================================== */
-const API_URL = "https://script.google.com/macros/s/AKfycbzciz7yky6XqQhksOICETxOBLPMXdAR-Cco3H6QRSqf3QRl26kpI64qTBRJvriFNr-E/exec";
+// เดิม URL ของ Google Apps Script เปิดเผยอยู่ตรงนี้ ใครก็เรียกตรงได้โดย
+// ไม่ต้อง login เลย — ตอนนี้เรียกผ่าน /api/sheet-proxy แทน ซึ่งเช็ค
+// session cookie ก่อนทุกครั้ง และตรวจ folderId เทียบ whitelist จริง
+// (ดู api/sheet-proxy.mjs)
+const API_URL = "/api/sheet-proxy?source=exam";
 
 /* ========================================
    LOAD EXAM FOLDERS
@@ -19,7 +23,7 @@ async function loadExamFolders() {
     grid.innerHTML = `<div class="exam-loading">Loading...</div>`;
 
     try {
-        const response = await fetch(API_URL + "?action=examFolders");
+        const response = await fetch(API_URL + "&action=examFolders");
         const folders = await response.json();
 
         displayExamFolders(folders);
@@ -80,7 +84,7 @@ async function loadExamImages(folderId, folderName) {
     grid.innerHTML = `<div class="exam-loading">กำลังโหลดรูปภาพ...</div>`;
 
     try {
-        const response = await fetch(`${API_URL}?action=examImages&folderId=${encodeURIComponent(folderId)}`);
+        const response = await fetch(`${API_URL}&action=examImages&folderId=${encodeURIComponent(folderId)}`);
         const images = await response.json();
 
         if (!images || images.length === 0) {
