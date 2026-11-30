@@ -1,0 +1,10 @@
+# commit เก่าก่อนวันที่ 2026-11-30 ที่มี Google Apps Script URL ฝังในโค้ดหน้าบ้าน
+# (ย้ายไปเก็บเป็น env var ฝั่ง server แล้วใน commit 428a77f) — ยกเว้นไว้เพื่อให้สแกนประวัติทั้งหมดผ่าน
+178ff51ef2cc8a538b6f366316eee65ccd7c3b37:js/home.js:google-apps-script-url:7
+9def06c9c2a00da9ab6a3e375debda8bc2fe22cb:js/home.js:google-apps-script-url:14
+9cf40f3c3e2fec391396c6ddb460a34cfbda9e10:js/home.js:google-apps-script-url:12
+f43eee51295071f3ff7d538f9a4759782729a05a:js/service-manual.js:google-apps-script-url:3
+c66cdc535aa96d7a01a8799bfa6b4786493237b4:js/exam.js:google-apps-script-url:1
+434d60ad47d1471950201ba43613ad7d0127995a:exam.html:google-apps-script-url:158
+c92a56fcd1a831488c5609ddce85d35d545a7825:exam.html:google-apps-script-url:155
+5036c52f7d7e2e81fb00ef4f7587d3f79a407dcd:js/exam.js:google-apps-script-url:4

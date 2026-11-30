@@ -1,0 +1,23 @@
+# ตั้งค่า gitleaks (ตัวสแกนหา secret/API key ที่เผลอ commit)
+# ใช้กฎมาตรฐานทั้งหมดของ gitleaks + เพิ่มกฎเฉพาะของโปรเจกต์นี้
+
+[extend]
+useDefault = true
+
+# กฎมาตรฐานจับ R2 Secret Access Key ได้ แต่จับ R2 Access Key ID
+# (hex 32 ตัว) ไม่ได้ — ซึ่งเป็นแบบเดียวกับที่เคยหลุดใน generate-json.js
+[[rules]]
+id = "cloudflare-r2-credential"
+description = "Cloudflare R2 access key / secret / account id ที่เขียนตรงในโค้ด"
+regex = '''(?i)r2_?(?:access_?key_?id|secret_?access_?key|secret|account_?id|key)\s*[:=]\s*['"]?([a-f0-9]{32,64})['"]?'''
+secretGroup = 1
+keywords = ["r2"]
+
+# Apps Script URL ไม่ใช่ความลับระดับ key แต่ตอนนี้ย้ายไปเก็บที่ env var
+# ฝั่ง server แล้ว ถ้าเผลอฝังกลับเข้าไปในโค้ดหน้าบ้านอีก ให้แจ้งเตือน
+[[rules]]
+id = "google-apps-script-url"
+description = "Google Apps Script exec URL ฝังในโค้ด (ควรเก็บเป็น env var APPS_SCRIPT_*_URL)"
+regex = '''https://script\.google\.com/macros/s/([A-Za-z0-9_-]{30,})/exec'''
+secretGroup = 1
+keywords = ["script.google.com"]
