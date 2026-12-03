@@ -16,6 +16,7 @@ export const config = {
         "/home.html",
         "/service-manual.html",
         "/exam.html",
+        "/ai.html",
         "/troubleshooting.html",
         "/manuals-data.json",
     ],

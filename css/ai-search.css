@@ -1,0 +1,241 @@
+/* ========================================
+   AI SEARCH (openset-llm บนเครื่องตัวเอง)
+======================================== */
+.ai-search-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    color: #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.ai-search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.ai-search-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.ai-search-subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.ai-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+}
+
+.ai-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.ai-status.online .ai-status-dot { background: #22c55e; }
+.ai-status.online { color: #86efac; }
+.ai-status.offline .ai-status-dot { background: #ef4444; }
+.ai-status.offline { color: #fca5a5; }
+
+.ai-icon-button {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.ai-icon-button:hover { border-color: #38bdf8; color: #ffffff; }
+
+.ai-settings {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed #334155;
+    font-size: 13px;
+}
+
+.ai-settings[hidden] { display: none; }
+
+.ai-settings input {
+    flex: 1;
+    min-width: 220px;
+    background: #0b0f17;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.ai-search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.ai-search-input {
+    flex: 1;
+    background: #0b0f17;
+    border: 1px solid #334155;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.ai-search-input:focus { border-color: #38bdf8; }
+
+.ai-send-button {
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.ai-send-button:hover { background: #0369a1; }
+.ai-send-button.stop { background: #b91c1c; }
+.ai-send-button.stop:hover { background: #991b1b; }
+
+.ai-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    margin-top: 14px;
+}
+
+.ai-conversation:empty { display: none; }
+
+.ai-message {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.ai-message.user {
+    align-self: flex-end;
+    max-width: 80%;
+    background: #0c4a6e;
+    color: #e0f2fe;
+}
+
+.ai-message.assistant {
+    align-self: flex-start;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #334155;
+}
+
+.ai-message.error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fecaca;
+}
+
+.ai-message.pending::after {
+    content: "▍";
+    animation: ai-blink 1s steps(1) infinite;
+    color: #38bdf8;
+}
+
+.ai-meta {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+@keyframes ai-blink { 50% { opacity: 0; } }
+
+@media (max-width: 768px) {
+    .ai-search-card { padding: 16px; }
+    .ai-search-form { flex-direction: column; }
+    .ai-send-button { padding: 12px; }
+}
+
+/* ----- โหมดหน้าเต็ม (ai.html) ----- */
+.ai-search-card.ai-page {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 112px);
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+.ai-page .ai-conversation {
+    flex: 1;
+    max-height: none;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 0;
+    margin-bottom: 14px;
+    order: 2;
+}
+
+.ai-page .ai-conversation:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-page .ai-conversation:empty::before {
+    content: "พิมพ์คำถามด้านล่างเพื่อเริ่มคุยกับ AI";
+    color: #64748b;
+    font-size: 14px;
+}
+
+.ai-page .ai-settings { order: 1; }
+.ai-page .ai-search-header { order: 0; }
+.ai-page .ai-search-form { order: 3; }
+
+@media (max-width: 768px) {
+    .ai-search-card.ai-page { height: calc(100vh - 116px); }
+}

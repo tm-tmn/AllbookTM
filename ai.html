@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ถาม AI - ALLBOOK TM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/ai-search.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png">
+</head>
+
+    <body>
+
+    <div class="app">
+
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <a href="home.html" class="sidebar-brand">
+                    <img src="assets/allbook-logo.png" alt="ALLBOOK TM" class="sidebar-logo-img">
+                </a>
+                <button id="sidebarToggle" class="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+            </div>
+
+            <nav class="navigation">
+                <a href="home.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="service-manual.html" class="nav-item">
+                    <span class="nav-icon">📖</span>
+                    <span class="nav-text">Service Manual</span>
+                </a>
+                <a href="troubleshooting.html" class="nav-item">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-text">Troubleshooting</span>
+                </a>
+                <a href="exam.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Exam</span>
+                </a>
+                <a href="ai.html" class="nav-item active">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-text">ถาม AI</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutButton" class="logout-button">
+                    <span class="nav-icon">⇥</span>
+                    <span class="nav-text">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <main class="main-content">
+            <section class="content">
+
+                <div class="dashboard-container">
+
+                    <div class="topbar-mobile-only">
+                        <button id="mobileMenuButton" class="mobile-menu-button" aria-label="Open navigation">☰</button>
+                    </div>
+
+                    <div class="ai-search-card ai-page">
+                        <div class="ai-search-header">
+                            <div>
+                                <div class="ai-search-title">🤖 ถาม AI</div>
+                                <div class="ai-search-subtitle">ใช้ openset-llm ที่รันบนเครื่องนี้ · ข้อมูลไม่ออกนอกเครื่อง</div>
+                            </div>
+                            <div class="ai-header-actions">
+                                <span id="aiStatus" class="ai-status"><span class="ai-status-dot"></span><span id="aiStatusText">กำลังเชื่อมต่อ...</span></span>
+                                <button type="button" id="aiClearButton" class="ai-icon-button" title="ล้างบทสนทนา">🗑 ล้าง</button>
+                                <button type="button" id="aiSettingsToggle" class="ai-icon-button" title="ตั้งค่า">⚙️</button>
+                            </div>
+                        </div>
+
+                        <div id="aiSettings" class="ai-settings" hidden>
+                            <label for="aiServerUrl">AI Server URL:</label>
+                            <input type="text" id="aiServerUrl" spellcheck="false" placeholder="http://127.0.0.1:8080">
+                            <button type="button" id="aiSettingsSave" class="ai-icon-button">บันทึก</button>
+                        </div>
+
+                        <form id="aiSearchForm" class="ai-search-form" autocomplete="off">
+                            <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="พิมพ์คำถาม เช่น อธิบาย error code ของเครื่อง XN-1500...">
+                            <button type="submit" id="aiSendButton" class="ai-send-button">ถาม AI</button>
+                        </form>
+
+                        <div id="aiConversation" class="ai-conversation" aria-live="polite"></div>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+    <script src="js/sanitize.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ai-search.js"></script>
+
+</body>
+
+</html>
