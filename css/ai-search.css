@@ -200,3 +200,42 @@
     .ai-search-form { flex-direction: column; }
     .ai-send-button { padding: 12px; }
 }
+
+/* ----- โหมดหน้าเต็ม (ai.html) ----- */
+.ai-search-card.ai-page {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 112px);
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+.ai-page .ai-conversation {
+    flex: 1;
+    max-height: none;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 0;
+    margin-bottom: 14px;
+    order: 2;
+}
+
+.ai-page .ai-conversation:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-page .ai-conversation:empty::before {
+    content: "พิมพ์คำถามด้านล่างเพื่อเริ่มคุยกับ AI";
+    color: #64748b;
+    font-size: 14px;
+}
+
+.ai-page .ai-settings { order: 1; }
+.ai-page .ai-search-header { order: 0; }
+.ai-page .ai-search-form { order: 3; }
+
+@media (max-width: 768px) {
+    .ai-search-card.ai-page { height: calc(100vh - 116px); }
+}

@@ -180,6 +180,7 @@
         const speed = tokens > 0 && secs > 0 ? ` · ~${(tokens / secs).toFixed(1)} token/วินาที` : "";
         meta.textContent = `${stopped ? "หยุดโดยผู้ใช้ · " : ""}${secs.toFixed(1)} วินาที${speed}`;
         div.appendChild(meta);
+        scrollToBottom();
     }
 
     function init() {
@@ -217,6 +218,7 @@
             el("aiConversation").innerHTML = "";
         });
 
+        el("aiSearchInput").focus();
         checkServer();
     }
 
